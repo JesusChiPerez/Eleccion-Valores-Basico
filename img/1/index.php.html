@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)http://localhost/eleccionjudicial25/index.php -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title></title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./index.php_files/bootstrap.min.css">
+  <script src="./index.php_files/jquery.js.download"></script>
+  <script src="./index.php_files/popper.min.js.download"></script>
+  <script src="./index.php_files/bootstrap.min.js.download"></script>
+  <style>
+  .footer {
+    position: absolute;
+    bottom: 0;
+    /*width: 100%; 
+    height: 60px;*/
+    line-height: 60px;
+    background-color: #FFF;
+}
+
+.rowS{
+
+    border: transparent;
+    position: relative;
+    justify-content:  center;
+    text-align: center;
+    display: flex;
+    margin: auto;
+    align-items: center;
+    z-index: 101;
+    border-radius: 5px;
+  
+    margin-top: -15px;
+    margin-bottom: 6px;
+    user-select: none;
+    width: 100%;
+}
+#foobar { display: none }
+</style>
+</head>
+<body>
+<audio id="foobar" src="./mp3/Entrada.mp3" preload="auto"></audio>
+
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+ <div class="rowS"> <div class="deslice"><b>Deslice su CÓDIGO DE ACCESO por el LECTOR</b></div><b>
+</b></div><b>
+  <div class="row h-100 justify-content-center align-items-center">
+  <form method="post" action="http://localhost/eleccionjudicial25/comprueba.php" id="form1">
+</form></div>
+<br>
+<div class="container-fluid">
+    <div class="row h-100 justify-content-center align-items-center">
+      <input type="text" id="codigo" name="codigo" style="position:absolute; border: none; border-color: transparent; border-bottom: 1px solid #fff; outline: none; color: #fff; text-color: white" class="scanner" autofocus="" autocomplete="off">
+    </div>
+
+      <div class="row">
+    
+      <button type="submit" id="siVotar" name="siVotar" class="btn btn-primary-outline"> 
+      <img src="./index.php_files/codigo.gif" class="img-fluid3" alt=""> </button> 
+        </div>
+</div>
+
+<div class="row h-100 justify-content-center align-items-center">
+      <div id="inicializada" style="display: none;" class="row h-100 justify-content-center align-items-center">
+        <div class="UNI"> URNA NO INICIALIZADA</div>
+      </div>
+</div><br><br>
+
+     <div class="row h-100 justify-content-center align-items-center">
+      <p class="navbar-btn  btn pull-center" style="background-color: #783e90; color: white; font-weight: 900;">
+ 
+      <span id="total" class="total">TOTAL: 6</span> <br>
+      <span id="total_impresiones" class="total">--</span> </p>
+</div>
+
+<style>
+
+.deslice { 
+  color: #FF8000; /* Cambiar a un color más visible */
+  font-size: 30px;
+  text-transform: uppercase;
+  font-weight: bold;
+  text-shadow: 2px 2px 2px #000;
+  padding: 15px;
+  position: relative; /* Asegurar posición */
+  z-index: 1;
+  background-color: rgba(0,0,0,0.5); /* Fondo semitransparente */
+  border-radius: 10px;
+  margin-top: 20px;
+}
+body {
+  overflow: hidden;
+  user-select: none;
+  background: url('./img/1.png') no-repeat center center fixed;
+  background-size: 100% 100%; /* Ajusta la imagen para que cubra todo el ancho y alto */
+  width: 100%;
+  height: 100%;
+}
+#votar{
+  text-transform: uppercase;
+  font-weight: bold;
+  text-shadow: 2px 2px 2px #000;
+}
+
+.UNI{
+
+  /*urna no localizada*/
+   font-size: 38px;
+  justify-content:  center;
+  text-align: center;
+  display: flex;
+  margin: auto;
+  align-items: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px #000;
+  color: #7f3f98;
+  user-select: none;
+  margin-top: 700px;
+}
+</style>
+
+<script type="text/javascript">
+    $(document).ready(function() {  
+            // Focus on load
+            $('.scanner').focus();
+            // Force focus
+            $('.scanner').focusout(function(){
+                $('.scanner').focus();
+            });
+
+            var bienvenido = document.getElementById("foobar");
+            //bienvenido.play();
+
+            //$('#total').text('VOTOS'); 
+            // PARA MOSTAR EL MENSAJE DE URNA NO INICIALIZADA SI ES QUE NO SE A PASADO EL CODIGO DE APAERTURA
+            $.ajax({
+                type: "GET",
+                url: "./remote/inicializada.php?jsoncallback=?",
+                 dataType: 'json',
+                success: function(data) {
+                    //console.log(data[0]);
+                    if(data[0]==0){
+                      $("#inicializada").css("display", "block");
+                      bienvenido.play();
+                    }else{
+                      $("#inicializada").css("display", "none");
+                    }
+                }
+            }); 
+            console.log('entre');
+            $.ajax({ 
+                type: "GET",
+                url: "./total.php?jsoncallback=?",
+                dataType: 'json',
+                success: function(data) {
+                    console.log('data= '+data[0]);
+                    if(data[0]==0){ 
+                      console.log('entre');
+                    $('#total').text('TOTAL: '+data[0]);
+                  }else{
+                    console.log('else');
+                    $('#total').text('TOTAL: '+data[0]);
+                  }
+                }
+            });            
+    });    
+    </script>
+</b></body></html>
